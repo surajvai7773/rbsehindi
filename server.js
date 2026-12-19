@@ -76,7 +76,7 @@ const proofStorage = multer.diskStorage({
   filename:(req,file,cb)=>cb(null,crypto.randomUUID()+".jpg")
 });
 const uploadProof = multer({storage:proofStorage,limits:{fileSize:5*1024*1024},fileFilter:(req,file,cb)=>{
-  if (!/^image\\/(jpeg|png|webp)$/.test(file.mimetype)) return cb(new Error("Upload JPG, PNG or WEBP screenshot"));
+   if (!/^image\/(jpeg|png|webp)$/.test(file.mimetype)) return cb(new Error("Upload JPG, PNG or WEBP screenshot"));
   cb(null,true);
 }});
 
